@@ -14,7 +14,7 @@
 
 ## URL pública del fork
 
-- PENDIENTE: agregar URL pública del fork
+- https://github.com/Julio8ap/final_project_AI_CUSTOM
 
 ## Rama de trabajo usada
 
