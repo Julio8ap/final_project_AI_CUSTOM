@@ -185,3 +185,60 @@ No modifiques código. Solo analiza los archivos existentes y dime:
 
 [Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
 
+### Prompt 4: Diseño técnico de integración CAG
+
+**Fecha**: 2026-06-12
+
+**Objetivo**: Documentar y aprobar el diseño técnico propuesto para integrar CAG en el proyecto, definiendo responsabilidades, archivos propuestos, estrategia de persistencia y pruebas iniciales.
+
+**Prompt usado**:
+```
+Con base en la estructura real del proyecto abierto en VS Code, ayúdame a diseñar una integración CAG (Context-Augmented Generation) simple, mantenible y verificable.
+
+El proyecto actual tiene:
+- Backend en Python.
+- Frontend estático.
+- Pruebas base en tests/base.
+- Scripts run_base_tests.sh y test.sh.
+- No tiene package.json ni requirements.txt.
+- El backend se ejecuta con: PYTHONPATH=. python3 -m backend.server
+- Las pruebas base se ejecutan con: PYTHONPATH=. python3 -m unittest discover -s tests/base -p 'test_*.py'
+
+El sistema ya tiene recuperación de conocimiento tipo RAG, por lo que CAG debe complementar el flujo existente, no reemplazarlo.
+
+Necesito que analices los archivos reales del workspace y me propongas:
+
+1. Qué responsabilidad tendrá el módulo CAG.
+2. Qué archivos nuevos se deberían crear.
+3. Qué archivos existentes se deberían modificar.
+4. Cómo se guardará el contexto persistente del usuario.
+5. Cómo se recuperará el contexto.
+6. Cómo se combinará el contexto CAG con los documentos recuperados por RAG.
+7. Qué pruebas unitarias deberían crearse primero siguiendo TDD.
+8. Qué escenarios BDD documentan mejor el comportamiento esperado.
+9. Qué riesgos técnicos se deben evitar para no romper el RAG existente.
+
+No implementes todavía. Solo dame el diseño técnico para que yo lo revise y decida.
+```
+
+**Resumen de la respuesta recibida**:
+- Se propuso un diseño técnico que define responsabilidades de CAG (persistencia, ranking, construcción de prompt, abstracción LLM) y su integración incremental con RAG.
+- Se sugirieron archivos nuevos: `backend/llm_client.py`, `backend/cag_service.py`, `backend/context_store_sqlite.py`, `tests/base/test_context_store.py`, `tests/base/test_cag_logic.py`.
+- Se propusieron modificaciones mínimas a `backend/assistant.py`, `backend/cag.py`, `backend/context_store.py` y configuración de `backend/server.py` para inyectar la implementación concreta del store.
+- Se recomendó `SQLite` para persistencia inicial y un ranking por token-overlap barato como primer paso; se definieron pruebas TDD y escenarios BDD.
+
+**Decisión humana tomada**:
+- Se aprueba el diseño general propuesto por Copilot.
+- Se implementará de forma incremental para evitar cambios masivos.
+- Se usará `SQLite` para persistencia por ser parte de la stdlib y ofrecer persistencia real sin dependencias externas.
+- CAG complementará al RAG existente, no lo reemplazará.
+
+**Cambios realizados**:
+- Se documentó el diseño técnico en `docs/arquitectura-cag.md`.
+
+**Verificación aplicada**:
+- La documentación del diseño fue guardada en `docs/arquitectura-cag.md`.
+- La aprobación y el respaldo se registraron con evidencia en `docs/evidencias/06-diseno-tecnico-cag.png`.
+
+[Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
+
