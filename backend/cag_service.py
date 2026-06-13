@@ -62,4 +62,4 @@ def apply_context(user_id: str, question: str, base_answer: str, context_items: 
     used_ids = [c.get('id') for c in context_items if c.get('id')]
     if not used_ids:
         return base_answer
-    return f"{base_answer}\n\n[Context applied: {', '.join(used_ids)}]"
+    return f"{base_answer}\n\n[Context applied: {', '.join(str(item_id) for item_id in used_ids)}]"
