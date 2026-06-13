@@ -437,3 +437,25 @@ Se revisó manualmente la documentación generada y se guardaron evidencias en:
 - `docs/evidencias/17-documentacion-scrum.png`
 - `docs/evidencias/18-readme-final.png`
 
+---
+
+## Prompt 11: Documentación final de entrega
+
+### Objetivo
+Completar la documentación final del proyecto para preparar la entrega del examen práctico.
+
+### Prompt usado
+Se solicitó a GitHub Copilot completar el cierre del proyecto, crear documentación final de entrega, preparar una explicación técnica breve y revisar que el README referenciara los documentos principales del repositorio.
+
+### Resumen de la respuesta recibida
+Copilot actualizó la documentación final, incluyendo cierre del proyecto, checklist de entregables, explicación técnica y referencias a documentos de arquitectura, BDD, TDD, Scrum, evidencias y uso de IA.
+
+### Decisión humana tomada
+Decidí usar Copilot para apoyar la redacción final, revisando manualmente que no inventara resultados, capturas ni URL pública del fork.
+
+### Cambios realizados
+Se actualizaron documentos finales como `docs/scrum/cierre.md`, `docs/entrega-final.md`, `docs/explicacion-tecnica.md` y referencias en `README.md`.
+
+### Verificación aplicada
+Se revisó manualmente la documentación final y se verificó con `git status` que los cambios quedaran registrados antes del commit final.
+
