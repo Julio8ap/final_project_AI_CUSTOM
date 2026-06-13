@@ -413,3 +413,27 @@ Se ejecutaron pruebas automatizadas y pruebas manuales del backend. Las evidenci
 - docs/evidencias/15-contexto-recuperado-final.png
 - docs/evidencias/16-respuesta-cag-rag-final.png
 
+---
+
+## Prompt 10: Documentación Scrum y README final
+
+### Objetivo
+Completar la documentación final del proyecto como evidencia del proceso de desarrollo, incluyendo Scrum, cierre de sprints y README técnico.
+
+### Prompt usado
+Se solicitó a GitHub Copilot completar la documentación Scrum en `docs/scrum` y actualizar `README.md` con una estructura profesional que explicara la integración CAG, su relación con RAG, pruebas, BDD, TDD, evidencias y uso documentado de IA.
+
+### Resumen de la respuesta recibida
+Copilot ayudó a estructurar la documentación Scrum, incluyendo backlog, sprint 1, sprint 2 y cierre del proyecto. También actualizó el README con la descripción técnica, comandos de ejecución, pruebas, arquitectura, evidencias y limitaciones.
+
+### Decisión humana tomada
+Decidí utilizar Copilot únicamente para organizar y redactar documentación técnica, revisando que no inventara resultados y que el contenido coincidiera con lo realizado en el repositorio.
+
+### Cambios realizados
+Se actualizaron los archivos de documentación en `docs/scrum` y `README.md`.
+
+### Verificación aplicada
+Se revisó manualmente la documentación generada y se guardaron evidencias en:
+- `docs/evidencias/17-documentacion-scrum.png`
+- `docs/evidencias/18-readme-final.png`
+
