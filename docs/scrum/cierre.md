@@ -34,8 +34,15 @@
 - La integración actual no llama a un modelo LLM externo real; el prompt enriquecido se construye internamente y se aplica de forma mínima.
 - La gestión de contexto podría necesitar optimización para conversaciones largas o múltiples usuarios concurrentes.
 
-## Próximos pasos
+## Problemas encontrados y correcciones aplicadas
 
-- Avanzar hacia un motor de re-ranking más robusto o embeddings para CAG.
-- Evaluar un cliente LLM real en una siguiente fase.
-- Añadir pruebas de integración y recuperar el contexto con mayor granularidad.
+- Se detectó una lectura de body JSON insegura en `backend/server.py` durante pruebas manuales desde PowerShell. Se corrigió `_read_json` para manejar errores de decodificación UTF-8 y JSON inválido devolviendo HTTP 400 en lugar de caer el servidor.
+- Se identificó la necesidad de persistencia de contexto real; se implementó `backend/context_store_sqlite.py` con SQLite y se centralizó el store en `backend/store.py`.
+- La integración de CAG se realizó de forma incremental en `backend/assistant.py` para no reemplazar el flujo RAG existente.
+
+## Estado final del proyecto
+
+- El proyecto está en un estado entregable de prototipo funcional con CAG complementando RAG.
+- Las pruebas unitarias definidas para CAG se ejecutan con `unittest` y el código está documentado en `docs/`.
+- Persistencia de contexto funciona en SQLite y los endpoints principales conservan su contrato.
+- La rama de trabajo utilizada fue `feature/cag-integration`.

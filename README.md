@@ -117,6 +117,15 @@ Las evidencias de análisis, diseño, pruebas y validación están en:
 
 - `docs/evidencias/`
 
+## Documentación adicional
+
+- Arquitectura técnica: `docs/arquitectura-cag.md`
+- Escenarios BDD: `docs/bdd/cag.feature`
+- Scrum: `docs/scrum/`
+- Plan de pruebas TDD: `docs/tdd/plan-tdd.md`
+- Entrega final: `docs/entrega-final.md`
+- Explicación técnica para defensa: `docs/explicacion-tecnica.md`
+
 ## Limitaciones técnicas
 
 - No se utiliza un modelo LLM real en esta fase; el prompt enriquecido se construye internamente.
