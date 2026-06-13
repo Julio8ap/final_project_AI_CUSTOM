@@ -388,3 +388,28 @@ Se modificó la construcción del texto de contexto aplicado, convirtiendo los i
 
 ### Verificación aplicada
 Se ejecutaron nuevamente las pruebas automatizadas y se realizó una prueba manual del endpoint `/api/ask`. Las evidencias se guardaron en `docs/evidencias/10-pruebas-post-integracion-cag-rag.png` y `docs/evidencias/12-prueba-manual-cag-rag.png`.
+
+## Prompt 9: Validación final de la integración CAG
+
+### Objetivo
+Verificar que la integración CAG funciona correctamente después de implementar almacenamiento, recuperación, ranking simple e integración con el flujo RAG.
+
+### Prompt usado
+Se solicitó una guía para ejecutar pruebas finales, validar el backend, recuperar contexto guardado y probar una pregunta usando CAG junto con RAG.
+
+### Resumen de la respuesta recibida
+La IA indicó ejecutar las pruebas automatizadas, levantar el backend, consultar el endpoint de contexto y realizar una pregunta al endpoint principal para comprobar la integración.
+
+### Decisión humana tomada
+Decidí realizar una validación final completa antes de actualizar README y documentación Scrum, para asegurar que el código estuviera estable.
+
+### Cambios realizados
+No se realizaron cambios funcionales en esta etapa. Se generaron evidencias finales de pruebas y funcionamiento.
+
+### Verificación aplicada
+Se ejecutaron pruebas automatizadas y pruebas manuales del backend. Las evidencias se guardaron en:
+- docs/evidencias/13-pruebas-finales.png
+- docs/evidencias/14-backend-final.png
+- docs/evidencias/15-contexto-recuperado-final.png
+- docs/evidencias/16-respuesta-cag-rag-final.png
+
