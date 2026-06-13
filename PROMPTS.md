@@ -279,3 +279,35 @@ Usa lenguaje claro y profesional. No inventes resultados de ejecución. Solo doc
 
 [Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
 
+### Prompt 6: Creación de pruebas TDD para el módulo CAG
+
+**Fecha**: 2026-06-12
+
+**Objetivo**: Crear pruebas automatizadas (unittest) que definan el comportamiento esperado del módulo CAG antes de implementar su lógica, siguiendo TDD.
+
+**Prompt usado**:
+```
+Actualiza el proyecto creando pruebas unitarias en `tests/base` para:
+
+1. Almacenamiento persistente de contexto (guardar, recuperar, persistencia entre instancias).
+2. Lógica CAG básica (ranking por coincidencia de palabras, construcción de prompt enriquecido, passthrough cuando no hay contexto).
+
+Requisitos: pruebas determinísticas, sin llamadas externas, no modificar el flujo RAG actual. Asumir módulos `backend/context_store_sqlite.py` y `backend/cag_service.py`.
+```
+
+**Resumen de la respuesta recibida**:
+- Se crearon pruebas en `tests/base/test_context_store.py` y `tests/base/test_cag_logic.py` que cubren persistencia del store y lógica CAG esperada (ranking, prompt y comportamiento sin contexto). Las pruebas están diseñadas para ser determinísticas y no llaman servicios externos.
+
+**Decisión humana tomada**:
+- Crear primero las pruebas automatizadas antes de implementar la lógica CAG, siguiendo TDD.
+
+**Cambios realizados**:
+- Añadidos los archivos de prueba:
+  - `tests/base/test_context_store.py`
+  - `tests/base/test_cag_logic.py`
+
+**Verificación aplicada**:
+- Se ejecutaron las pruebas (estado inicial capturado) y la salida real de la ejecución fue guardada como evidencia en `docs/evidencias/08-pruebas-tdd-fallando.png`.
+
+[Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
+
