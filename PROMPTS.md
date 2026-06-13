@@ -134,5 +134,54 @@ Este archivo se irá actualizando de forma cronológica conforme avance la integ
 
 ## Próximas entradas
 
+### Prompt 3: Identificación de comandos (instalación, pruebas y ejecución)
+
+**Fecha**: 2026-06-12
+
+**Objetivo**: Identificar cómo instalar dependencias, ejecutar las pruebas base y arrancar la aplicación (backend y frontend) en el proyecto actual.
+
+**Prompt usado**:
+```
+Revisa directamente los archivos del workspace abierto en VS Code. Necesito identificar cómo se instalan dependencias, cómo se ejecutan pruebas base y cómo se inicia la aplicación.
+
+Busca archivos como:
+- package.json
+- requirements.txt
+- pyproject.toml
+- pytest.ini
+- jest.config
+- vite.config
+- docker-compose.yml
+- README.md
+
+No modifiques código. Solo analiza los archivos existentes y dime:
+
+1. Qué archivos de configuración encontraste.
+2. Qué comandos debo ejecutar para instalar dependencias.
+3. Qué comandos debo ejecutar para correr pruebas.
+4. Qué comandos debo ejecutar para iniciar la aplicación.
+5. Si hay backend y frontend separados.
+6. Qué evidencias debo capturar antes de implementar CAG.
+```
+
+**Resumen de la respuesta recibida**:
+- Se detectaron los siguientes archivos útiles en el repositorio: `README.md`, `scripts/run_base_tests.sh` y `test.sh`.
+- No se detectaron manifiestos de dependencias: no hay `package.json`, `requirements.txt`, `pyproject.toml`, `pytest.ini`, `jest.config`, `vite.config` ni `docker-compose.yml`.
+- No existe un manifiesto formal de dependencias en el proyecto.
+- Comandos relevantes identificados:
+  - Ejecutar pruebas base: `./scripts/run_base_tests.sh` (internamente ejecuta `PYTHONPATH=. python3 -m unittest discover -s tests/base -p 'test_*.py'`).
+  - Iniciar backend: `PYTHONPATH=. python3 -m backend.server`.
+  - Abrir frontend: abrir `frontend/index.html` en el navegador o servir la carpeta con un servidor estático (`python -m http.server` en `frontend/`).
+
+**Decisión humana tomada**:
+- Revisar los archivos y ejecutar las pruebas base para validar el estado actual antes de cualquier cambio. Documentar la ausencia de un manifiesto de dependencias y capturar evidencias del estado previo a la integración CAG.
+
+**Cambios realizados**:
+- Ningún cambio en código de aplicación.
+- Se ejecutaron las pruebas base y se guardó evidencia (capturas/logs) en `docs/evidencias/`.
+
+**Verificación aplicada**:
+- Se ejecutaron los comandos de prueba identificados y se almacenaron capturas en `docs/evidencias/` (no se documentan los resultados de las pruebas aquí; las evidencias respaldan la ejecución).
+
 [Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
 
