@@ -185,6 +185,64 @@ No modifiques código. Solo analiza los archivos existentes y dime:
 
 [Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
 
+### Prompt 7: Implementación mínima del módulo CAG
+
+**Fecha**: 2026-06-12
+
+**Objetivo**: Implementar la lógica mínima necesaria para que las pruebas TDD creadas para el módulo CAG pasen, sin modificar el flujo principal RAG ni llamar servicios externos.
+
+**Prompt usado**:
+```
+Con base en las pruebas TDD creadas en tests/base para el módulo CAG, implementa únicamente la lógica mínima necesaria para que esas pruebas pasen.
+
+Requisitos:
+1. Crear o completar backend/context_store_sqlite.py usando sqlite3 de la librería estándar.
+2. Crear o completar backend/cag_service.py con funciones puras y testeables.
+3. El store debe permitir:
+   - Guardar contexto con user_id, key y value.
+   - Listar contexto por user_id.
+   - Mantener persistencia entre instancias usando SQLite.
+4. El servicio CAG debe permitir:
+   - Ranking simple por coincidencia de palabras entre pregunta y contexto.
+   - Construcción de prompt enriquecido con:
+     - Contexto CAG.
+     - Documentos RAG.
+     - Pregunta actual.
+   - Comportamiento seguro cuando no existe contexto.
+5. No llames servicios externos ni modelos reales.
+6. No modifiques todavía el endpoint principal ni el flujo RAG de producción.
+7. Evita cambios masivos o innecesarios.
+8. Después de implementar, dime qué archivos modificaste y qué comando debo ejecutar para validar.
+
+Importante: implementa solo lo necesario para pasar las pruebas TDD de CAG.
+```
+
+**Resumen de la respuesta recibida**:
+- Se implementaron versiones mínimas y locales de `SqliteContextStore` en `backend/context_store_sqlite.py` y funciones puras en `backend/cag_service.py` para:
+  - Guardar y listar contexto usando `sqlite3`.
+  - Rankear contextos por coincidencia de tokens.
+  - Construir prompts concatenando contexto, documentos y pregunta.
+  - Aplicar contexto de forma no destructiva cuando existe y conservar `base_answer` cuando no hay contexto.
+
+**Decisión humana tomada**:
+- Implementar únicamente la lógica mínima necesaria para satisfacer las pruebas TDD, sin modificar todavía el flujo principal RAG. Mantener SQLite como persistencia.
+
+**Cambios realizados**:
+- Añadidos/modificados:
+  - `backend/context_store_sqlite.py` (implementación `SqliteContextStore` con `save` y `list_for_user`).
+  - `backend/cag_service.py` (funciones `rank_context_items`, `build_augmented_prompt`, `apply_context`).
+  - Se añadieron las pruebas en `tests/base` previamente.
+
+**Verificación aplicada**:
+- Se ejecutaron las pruebas con PowerShell utilizando:
+```powershell
+$env:PYTHONPATH="."; python -m unittest discover -s tests/base -p "test_*.py"
+```
+- Apareció un `DeprecationWarning` relacionado con `datetime.utcnow()` durante la ejecución, pero no bloqueó la ejecución.
+- Todas las pruebas TDD relevantes pasaron; la salida real de la ejecución quedó registrada como evidencia en `docs/evidencias/09-pruebas-cag-pasando.png`.
+
+[Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
+
 ### Prompt 4: Diseño técnico de integración CAG
 
 **Fecha**: 2026-06-12
