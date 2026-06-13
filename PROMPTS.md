@@ -369,3 +369,22 @@ Requisitos: pruebas determinísticas, sin llamadas externas, no modificar el flu
 
 [Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
 
+## Prompt 8.1: Corrección de error en integración CAG
+
+### Objetivo
+Corregir un error detectado durante la prueba manual del endpoint `/api/ask` después de integrar CAG con RAG.
+
+### Prompt usado
+Se compartió el traceback del backend donde el endpoint `/api/ask` fallaba por un TypeError en `backend/cag_service.py`.
+
+### Resumen de la respuesta recibida
+La IA identificó que el error ocurría porque `join()` esperaba una lista de cadenas, pero `used_ids` contenía enteros. Se recomendó convertir cada id a texto antes de construir la respuesta.
+
+### Decisión humana tomada
+Decidí aplicar una corrección puntual y mínima en `backend/cag_service.py`, sin modificar la lógica general de CAG ni RAG.
+
+### Cambios realizados
+Se modificó la construcción del texto de contexto aplicado, convirtiendo los identificadores de contexto a cadena antes de usar `join()`.
+
+### Verificación aplicada
+Se ejecutaron nuevamente las pruebas automatizadas y se realizó una prueba manual del endpoint `/api/ask`. Las evidencias se guardaron en `docs/evidencias/10-pruebas-post-integracion-cag-rag.png` y `docs/evidencias/12-prueba-manual-cag-rag.png`.
