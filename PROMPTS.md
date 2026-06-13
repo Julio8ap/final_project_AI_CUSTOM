@@ -242,3 +242,40 @@ No implementes todavía. Solo dame el diseño técnico para que yo lo revise y d
 
 [Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
 
+### Prompt 5: Creación de escenarios BDD para integración CAG
+
+**Fecha**: 2026-06-12
+
+**Objetivo**: Documentar el comportamiento esperado del sistema mediante escenarios BDD (Gherkin) antes de implementar la funcionalidad CAG.
+
+**Prompt usado**:
+```
+Crea o actualiza el archivo docs/bdd/cag.feature con escenarios BDD en formato Gherkin para la integración CAG.
+
+El objetivo es documentar el comportamiento esperado antes de implementar código.
+
+Incluye escenarios para:
+
+1. Guardar contexto relevante del usuario.
+2. Recuperar contexto previamente guardado.
+3. Usar contexto CAG junto con documentos RAG al responder.
+4. Mantener el comportamiento actual cuando no existe contexto.
+5. No forzar contexto irrelevante en la respuesta.
+
+Usa lenguaje claro y profesional. No inventes resultados de ejecución. Solo documenta el comportamiento esperado.
+```
+
+**Resumen de la respuesta recibida**:
+- Se generaron escenarios BDD en Gherkin que cubren guardar y recuperar contexto, uso conjunto de CAG+RAG, compatibilidad cuando no hay contexto y manejo de contexto irrelevante.
+
+**Decisión humana tomada**:
+- Documentar primero el comportamiento esperado del sistema antes de implementar código, para que la solución pueda validarse contra escenarios claros.
+
+**Cambios realizados**:
+- Se creó/actualizó `docs/bdd/cag.feature` con los escenarios solicitados.
+
+**Verificación aplicada**:
+- Los escenarios quedaron documentados en `docs/bdd/cag.feature`.
+
+[Espacio reservado para registrar futuros prompts y decisiones durante la integración de CAG]
+
